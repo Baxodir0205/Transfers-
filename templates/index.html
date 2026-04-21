@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Transfers</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="container">
+
+    <div class="navbar">
+        <div class="icon">
+            <a href="{% url 'home' %}">
+                <img src="{% static 'img/logo.png' %}" alt="logo">
+            </a>
+        </div>
+
+        <div class="links">
+            <div><a href="{% url 'clubs' %}">CLUBS</a></div>
+            <div><a href="{% url 'latest-transfers' %}">LATEST TRANSFERS</a></div>
+            <div><a href="{% url 'players' %}">PLAYERS</a></div>
+            <div><a href="{% url 'u20' %}">U-20 PLAYERS</a></div>
+            <div><a href="{% url 'tryouts' %}">TRYOUTS</a></div>
+            <div><a href="{% url 'stats' %}">STATS</a></div>
+            <div><a href="#">ABOUT US</a></div>
+        </div>
+    </div>
+
+    <div class="country-clubs">
+        <h2 id="title">Clubs by country</h2>
+        <div class="country">
+            <div>
+                <h3><a href="{% url 'clubs' %}?country=England">England</a></h3>
+                <h3><a href="{% url 'clubs' %}?country=Spain">Spain</a></h3>
+                <h3><a href="{% url 'clubs' %}?country=France">France</a></h3>
+                <h3><a href="{% url 'clubs' %}?country=Germany">Germany</a></h3>
+                <h3><a href="{% url 'clubs' %}?country=Italy">Italy</a></h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="latest-transfers">
+        <div class="hero-box">
+            <div class="hero-text">
+                <span class="hero-badge">Football Data Platform</span>
+                <h1>Track transfers, players and club statistics in one place</h1>
+                <p>
+                    Explore the latest football transfers, valuable players,
+                    U-20 talents, club details and smart statistics with a clean modern interface.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="{% url 'latest-transfers' %}" class="hero-btn primary-btn">Explore Transfers</a>
+                    <a href="{% url 'stats' %}" class="hero-btn secondary-btn">View Stats</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-head">
+            <h2>Main Categories</h2>
+            <p>Choose a section and explore the data</p>
+        </div>
+
+        <div class="countries">
+            <a href="{% url 'clubs' %}">CLUBS</a>
+            <a href="{% url 'latest-transfers' %}">LATEST TRANSFERS</a>
+            <a href="{% url 'players' %}">PLAYERS</a>
+            <a href="{% url 'u20' %}">U-20 PLAYERS</a>
+            <a href="{% url 'tryouts' %}">TRYOUTS</a>
+            <a href="{% url 'stats' %}">STATS</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <a href="#">
+            <div><i class="fa-brands fa-facebook-f"></i> facebook</div>
+        </a>
+        <a href="#">
+            <div><i class="fa-brands fa-instagram"></i> Instagram</div>
+        </a>
+    </div>
+
+</div>
+</body>
+</html>

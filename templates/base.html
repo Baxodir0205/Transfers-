@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>{% block title %}Top Transfer{% endblock %}</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Football clubs, transfers, players and statistics platform">
+    <meta name="keywords" content="football, transfers, clubs, players, statistics">
+
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel="icon" href="{% static 'img/inter.logo.png' %}">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
+    >
+</head>
+<body>
+
+<div class="container">
+
+    <header class="navbar">
+        <div class="country-menu-btn">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+
+        <div class="icon">
+            <a href="{% url 'home' %}">
+                <img src="{% static 'img/inter.logo.png' %}" alt="Logo">
+            </a>
+        </div>
+
+        <nav class="links">
+            <div><a href="{% url 'home' %}">HOME</a></div>
+            <div><a href="{% url 'clubs' %}">CLUBS</a></div>
+            <div><a href="{% url 'latest-transfers' %}">LATEST TRANSFERS</a></div>
+            <div><a href="{% url 'players' %}">PLAYERS</a></div>
+            <div><a href="{% url 'u20' %}">U-20 PLAYERS</a></div>
+            <div><a href="{% url 'tryouts' %}">TRYOUTS</a></div>
+            <div><a href="{% url 'stats' %}">STATS</a></div>
+            <div><a href="#">ABOUT US</a></div>
+        </nav>
+
+        <div class="navbar-menu-btn">
+            <div class="line4"></div>
+            <div class="line5"></div>
+            <div class="line6"></div>
+        </div>
+
+        <div class="country-menu">
+            <h3><a href="{% url 'clubs' %}?country=England">England</a></h3>
+            <h3><a href="{% url 'clubs' %}?country=Spain">Spain</a></h3>
+            <h3><a href="{% url 'clubs' %}?country=France">France</a></h3>
+            <h3><a href="{% url 'clubs' %}?country=Germany">Germany</a></h3>
+            <h3><a href="{% url 'clubs' %}?country=Italy">Italy</a></h3>
+        </div>
+
+        <div class="navbar-menu">
+            <h3><a href="{% url 'home' %}">HOME</a></h3>
+            <h3><a href="{% url 'clubs' %}">CLUBS</a></h3>
+            <h3><a href="{% url 'latest-transfers' %}">LATEST TRANSFERS</a></h3>
+            <h3><a href="{% url 'players' %}">PLAYERS</a></h3>
+            <h3><a href="{% url 'u20' %}">U-20 PLAYERS</a></h3>
+            <h3><a href="{% url 'tryouts' %}">TRYOUTS</a></h3>
+            <h3><a href="{% url 'stats' %}">STATS</a></h3>
+            <h3><a href="#">ABOUT US</a></h3>
+        </div>
+    </header>
+
+    <aside class="country-clubs">
+        <h2 id="title">Clubs by country</h2>
+        <div class="country">
+            <div>
+                <h3><a href="{% url 'clubs' %}?country=England">England</a></h3>
+                <h3><a href="{% url 'clubs' %}?country=Spain">Spain</a></h3>
+                <h3><a href="{% url 'clubs' %}?country=France">France</a></h3>
+                <h3><a href="{% url 'clubs' %}?country=Germany">Germany</a></h3>
+                <h3><a href="{% url 'clubs' %}?country=Italy">Italy</a></h3>
+            </div>
+        </div>
+    </aside>
+
+    <main class="page-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <a href="https://www.facebook.com/topfootballtransfers/" target="_blank">
+            <div>
+                <i class="fa-brands fa-facebook-f"></i>
+                <h3>facebook</h3>
+            </div>
+        </a>
+
+        <a href="https://www.instagram.com/topfootballtransfers/" target="_blank">
+            <div>
+                <i class="fa-brands fa-instagram"></i>
+                <h3>Instagram</h3>
+            </div>
+        </a>
+    </footer>
+
+</div>
+
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

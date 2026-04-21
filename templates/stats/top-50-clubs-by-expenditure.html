@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="nav">
+    <h2>– TOP-50 CLUBS BY EXPENDITURE –</h2>
+    <table class="content-nav">
+        <thead>
+            <tr>
+                <td>#</td>
+                <td>Club</td>
+                <td></td>
+                <td>Expenditures, mill. euro</td>
+            </tr>
+        </thead>
+    </table>
+</div>
+
+<div class="latest-transfers">
+    <table class="top-players">
+        <tbody>
+            {% for club in clubs %}
+            <tr>
+                <td style="width: 50px !important;">{{ forloop.counter }}</td>
+
+                <td style="width: 150px !important;">
+                    <a href="{% url 'club_details' club.id %}" style="text-decoration: none; color: inherit;">
+                        {{ club.name }}
+                    </a>
+                </td>
+
+                <td style="border: none">.....</td>
+                <td style="border: none">.....</td>
+
+                <td>
+                    {% if club.total_expenditure %}
+                        {{ club.total_expenditure }}
+                    {% else %}
+                        0
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">Ma'lumot topilmadi.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <hr>
+    <p>It is a list of the most expensive transfers of all time. The minimum transfer value is 50 million euro.</p>
+</div>
+
+<div class="footer">
+    <a href="https://www.facebook.com/topfootballtransfers/">
+        <div>
+            <i class="fa-brands fa-facebook-f"></i> &nbsp;
+            <h3>facebook</h3>
+        </div>
+    </a>
+    <a href="https://www.instagram.com/topfootballtransfers/">
+        <div>
+            <i class="fa-brands fa-instagram"></i> &nbsp;
+            <h3>Instagram</h3>
+        </div>
+    </a>
+</div>
+{% endblock %}

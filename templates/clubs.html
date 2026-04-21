@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="nav">
+    <h2>– CLUBS –</h2>
+    <table class="content-nav">
+        <tr>
+            <td>#</td>
+            <td>Club</td>
+            <td>Status</td>
+        </tr>
+    </table>
+</div>
+
+<div class="content clubs-page" style="margin-top: 170px">
+    <div class="clubs-header-box">
+        <div class="clubs-header-text">
+            <span class="clubs-badge">Football Clubs Directory</span>
+            <h1>Explore Top Clubs</h1>
+            <p>
+                Browse football clubs with active squads and valuable players.
+                Open each club to view more detailed information.
+            </p>
+        </div>
+    </div>
+
+    <div class="clubs-grid">
+        {% for club in clubs %}
+        <div class="club-card">
+            <a href="{% url 'club_details' club.pk %}" class="club-card-link">
+                <div class="club-card-top">
+                    <div class="club-logo-box">
+                        {% if club.logo %}
+                            <img src="{{ club.logo.url }}" alt="{{ club.name }}">
+                        {% else %}
+                            <img src="{% static 'img/default-club.png' %}" alt="{{ club.name }}">
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="club-card-body">
+                    <h3>{{ club.name }}</h3>
+
+                    {% if club.country %}
+                        <p class="club-country">{{ club.country.name }}</p>
+                    {% else %}
+                        <p class="club-country">Unknown country</p>
+                    {% endif %}
+
+                    <span class="club-view-btn">View details</span>
+                </div>
+            </a>
+        </div>
+        {% empty %}
+        <div class="empty-clubs">
+            <p>No clubs found.</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="clubs-note">
+        <p>
+            This page lists clubs with at least one ongoing employment contract
+            involving a player whose predicted transfer value is at least
+            20 million euro.
+        </p>
+    </div>
+</div>
+
+{% endblock %}

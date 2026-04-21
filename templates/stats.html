@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Statistics{% endblock %}
+
+{% block content %}
+
+<div class="nav">
+    <h2>– STATISTICS –</h2>
+</div>
+
+<div class="content stats-page" style="margin-top: 170px;">
+    <div class="stats-header-box">
+        <div class="stats-header-text">
+            <span class="stats-badge">Football Analytics</span>
+            <h1>Explore transfer statistics</h1>
+            <p>
+                Browse prediction accuracy, club expenditure, income and other
+                important football transfer statistics in one place.
+            </p>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div>
+            <a href="{% url '150-accurate-predictions' %}">
+                TOP-150 accurate predictions
+            </a>
+        </div>
+
+        <div>
+            <a href="{% url 'transfers-records' %}">
+                Transfers records
+            </a>
+        </div>
+
+        <div>
+            <a href="{% url 'top-50-clubs-by-expenditure' %}">
+                TOP-50 clubs by expenditure
+            </a>
+        </div>
+
+        <div>
+            <a href="{% url 'top-50-clubs-by-income' %}">
+                TOP-50 clubs by income
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
